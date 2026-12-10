@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{--bg:#FBEBDD;--surf:#F5D5BC;--text:#10303F;--mut:#4D6670;--gold:#9A5F00;--coral:#D2452E;--teal:#14607F;--plum:#7A2E63;--line:rgba(16,48,63,.2)}
+@media(prefers-color-scheme:dark){:root{--bg:#0A2230;--surf:#12384A;--text:#FBEBDD;--mut:#A9C3CB;--gold:#F0B33A;--coral:#FF8A70;--teal:#7FD1E0;--plum:#E6A6F0;--line:rgba(251,235,221,.22)}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 19px/1.7 Newsreader,Georgia,serif}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+.sky{background:linear-gradient(180deg,#2B1B4B,#7A2E63 38%,#E0573F 68%,#F6B26B 88%,#FBEBDD);background-size:100% 220%;animation:sky 24s ease-in-out infinite alternate}
+@keyframes sky{to{background-position:0 100%}}
+@media(prefers-reduced-motion:reduce){.sky{animation:none}}

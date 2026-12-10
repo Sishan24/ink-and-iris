@@ -27,6 +27,7 @@ const Mist = ({ bottom, dur }) => (
 );
 
 export default function About() {
+  console.log("NEW ABOUT LOADED");
   const reduce = useReducedMotion();
   const tlRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: tlRef, offset: ["start 75%", "end 65%"] });
@@ -37,8 +38,9 @@ export default function About() {
 
   return (
     <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.45 }} className="min-h-screen">
-      {/* Cozy scene header, a quieter cousin of the home screen */}
-      <div className="sky relative h-[62vh] min-h-[420px] overflow-hidden text-[#FBEBDD]">
+      {/* Hero scene */}
+      <div className="sky relative h-[62vh] min-h-[420px] overflow-hidden text-[#FBEBDD]"
+        style={{ background: "linear-gradient(180deg,#2B1B4B 0%,#7A3A6B 45%,#E0573F 85%,#F0B33A 100%)" }}>
         <motion.div className="absolute right-[14%] top-[26%] aspect-square w-[min(22vw,170px)] rounded-full"
           style={{ background: "radial-gradient(circle at 40% 35%,#FFF3D0,#F0B33A 55%,#E0573F)", boxShadow: "0 0 70px 24px rgba(240,179,58,.45)" }}
           animate={reduce ? {} : { scale: [1, 1.08, 1], y: [0, -10, 0] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} />
@@ -72,7 +74,7 @@ export default function About() {
       </div>
 
       <div className="mx-auto max-w-4xl px-4 pb-20 pt-14 sm:px-10">
-        {/* Warm intro card */}
+        {/* Intro card */}
         <motion.div className="relative rounded-3xl bg-surf p-7 shadow-lg sm:p-10"
           initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.8 }}>
           <motion.span aria-hidden="true" className="absolute -top-5 left-8 grid h-10 w-10 place-items-center rounded-full bg-gold text-xl text-bg"
@@ -92,7 +94,7 @@ export default function About() {
           ))}
         </motion.ul>
 
-        {/* Timeline that draws itself as you scroll */}
+        {/* Timeline */}
         <h2 className="mb-10 mt-20 text-center font-display text-3xl font-extrabold tracking-tight sm:text-5xl">The road so far</h2>
         <div ref={tlRef} className="relative">
           <div className="absolute bottom-0 left-4 top-0 w-0.5 bg-line md:left-1/2 md:-translate-x-1/2" aria-hidden="true" />

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: golden-glades
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MAIL_TO
+        value: roychoudhuryjaya7@gmail.com
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_USER
+        value: roychoudhuryjaya7@gmail.com
+      - key: SMTP_PASS
+        sync: false

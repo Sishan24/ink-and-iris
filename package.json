@@ -1,0 +1,22 @@
+{
+  "name": "golden-glades",
+  "version": "1.0.0",
+  "description": "Through the Golden Glades: author website for Jaya Roy Chowdhury",
+  "main": "server.js",
+  "scripts": {
+    "build": "npm install --include=dev --prefix client && npm run build --prefix client",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "dev:client": "npm run dev --prefix client"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "nodemailer": "^6.9.14"
+  }
+}
